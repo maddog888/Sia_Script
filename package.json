@@ -1,0 +1,32 @@
+{
+  "name": "sia-script",
+  "private": true,
+  "version": "0.2.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "daisyUI 低代码 + 中文编程语言 Sia Script → JavaScript",
+  "homepage": "https://github.com/maddog888/Sia_Script",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/maddog888/Sia_Script.git"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "smoke": "node scripts/e2e-export.mjs"
+  },
+  "dependencies": {
+    "monaco-editor": "0.58.0",
+    "vue": "^3.5.41"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-vue": "^6.0.8",
+    "daisyui": "^5.7.22",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.2.2",
+    "vite-plugin-singlefile": "^2.3.3"
+  }
+}

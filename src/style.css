@@ -1,0 +1,295 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: all;
+}
+
+@theme {
+  --font-sans: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+  --font-serif: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 编辑器外壳自己锁滚动；这个规则不会出现在导出页/预览页（它们没有 #app） */
+#app {
+  overflow: hidden;
+}
+
+/* 中文标题的宋体气质 */
+.font-song {
+  font-family: var(--font-serif);
+}
+
+/* 统一的细滚动条 */
+.sia-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklch, currentColor 25%, transparent) transparent;
+}
+.sia-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.sia-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in oklch, currentColor 20%, transparent);
+  border-radius: 999px;
+}
+.sia-scroll::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklch, currentColor 35%, transparent);
+}
+.sia-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 画布内的选中态 */
+.sia-selected {
+  outline: 2px solid var(--color-primary) !important;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.sia-hoverable:hover {
+  outline: 1px dashed color-mix(in oklch, var(--color-primary) 60%, transparent);
+  outline-offset: 2px;
+}
+
+/* 画布使用点阵网格，提示这是设计区 */
+.sia-canvas {
+  background-image: radial-gradient(circle, color-mix(in oklch, currentColor 12%, transparent) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* 拖拽进入容器的提示 */
+.sia-drop-target {
+  outline: 2px dashed var(--color-primary) !important;
+  outline-offset: 4px;
+}
+
+/* Monaco 编辑器容器 */
+.monaco-wrap .monaco-editor,
+.monaco-wrap .overflow-guard {
+  border-radius: 0;
+}
+
+/* 让日志等宽 */
+.sia-mono {
+  font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+}
+
+/* 打印/导出时不需要的动画 */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 拖拽中的全局状态 */
+body.sia-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+body.sia-dragging * {
+  cursor: grabbing !important;
+}
+
+/* 组件面板卡片 */
+.palette-card {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid var(--color-base-300);
+  border-radius: 8px;
+  background: var(--color-base-100);
+  color: var(--color-base-content);
+  text-align: left;
+  cursor: grab;
+  touch-action: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+.palette-card:hover {
+  border-color: color-mix(in oklch, var(--color-primary) 55%, transparent);
+  background: var(--color-base-200);
+  box-shadow: 0 1px 4px color-mix(in oklch, var(--color-base-content) 10%, transparent);
+}
+.palette-card:active {
+  cursor: grabbing;
+  transform: scale(0.97);
+}
+.palette-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  border-radius: 6px;
+  background: var(--color-base-200);
+  color: color-mix(in oklch, var(--color-base-content) 60%, transparent);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.palette-card:hover .palette-icon {
+  background: color-mix(in oklch, var(--color-primary) 14%, transparent);
+  color: var(--color-primary);
+}
+
+/* 图层树 */
+.layer-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  margin-bottom: 1px;
+  padding-right: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--color-base-content);
+}
+.layer-row:hover {
+  background: var(--color-base-200);
+}
+.layer-row-active {
+  background: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  color: var(--color-primary);
+}
+.layer-guide {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  width: 1px;
+  background: color-mix(in oklch, var(--color-base-content) 12%, transparent);
+  pointer-events: none;
+}
+.layer-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  border-radius: 5px;
+  background: var(--color-base-200);
+  color: color-mix(in oklch, var(--color-base-content) 55%, transparent);
+}
+.layer-icon-active {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.layer-hint {
+  flex: 0 1 auto;
+  max-width: 70px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 9px;
+  opacity: 0.35;
+  font-family: Consolas, monospace;
+}
+
+/* 图层底部工具栏（参考 Photoshop 图层面板） */
+.layer-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  border-top: 1px solid var(--color-base-300);
+  background: var(--color-base-100);
+}
+.layer-toolbar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 4px;
+  color: color-mix(in oklch, var(--color-base-content) 60%, transparent);
+}
+.layer-toolbar button:hover:not(:disabled) {
+  background: var(--color-base-200);
+  color: var(--color-base-content);
+}
+.layer-toolbar button:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+.layer-toolbar-danger:hover:not(:disabled) {
+  color: var(--color-error) !important;
+  background: color-mix(in oklch, var(--color-error) 12%, transparent) !important;
+}
+
+/* 图层拖拽落点 */
+.layer-drop-before::before,
+.layer-drop-after::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  height: 2px;
+  background: var(--color-primary);
+  border-radius: 2px;
+  z-index: 2;
+}
+.layer-drop-before::before {
+  top: -1px;
+}
+.layer-drop-after::after {
+  bottom: -1px;
+}
+.layer-drop-inside {
+  background: color-mix(in oklch, var(--color-primary) 14%, transparent);
+  outline: 1px dashed var(--color-primary);
+  outline-offset: -1px;
+}
+
+/* 拖拽文件进入时的高亮 */
+.sia-file-drop {
+  outline: 2px dashed var(--color-primary);
+  outline-offset: -8px;
+}
+
+
+
+/* Monaco 0.58 默认把右键菜单放进 shadow DOM，外部主题变量进不去，菜单会透明。
+   CodeEditor.vue 关闭了 useShadowDOM，让菜单回到 body；
+   这里再用 daisyUI 的当前主题变量补上不透明背景、文字和选中态。 */
+.context-view.monaco-menu-container,
+.monaco-menu-container,
+.context-view.monaco-menu-container .monaco-menu,
+.monaco-menu-container .monaco-menu,
+.context-view.monaco-menu-container .monaco-action-bar,
+.monaco-menu-container .monaco-action-bar,
+.context-view.monaco-menu-container .actions-container,
+.monaco-menu-container .actions-container,
+.context-view.monaco-menu-container .monaco-scrollable-element,
+.monaco-menu-container .monaco-scrollable-element {
+  --vscode-menu-background: var(--color-base-100, #ffffff);
+  --vscode-menu-foreground: var(--color-base-content, #1f1f1f);
+  --vscode-menu-selectionBackground: var(--color-base-200, #f0f0f0);
+  --vscode-menu-selectionForeground: var(--color-base-content, #1f1f1f);
+  --vscode-menu-selectionBorder: var(--color-base-300, #dddddd);
+  --vscode-menu-border: var(--color-base-300, #dddddd);
+  --vscode-menu-separatorBackground: var(--color-base-300, #dddddd);
+  --vscode-list-hoverBackground: var(--color-base-200, #f0f0f0);
+  --vscode-list-hoverForeground: var(--color-base-content, #1f1f1f);
+  --vscode-disabledForeground: color-mix(in oklch, var(--color-base-content, #1f1f1f) 45%, transparent);
+  --vscode-cornerRadius-large: var(--radius-box, 0.5rem);
+  background-color: var(--color-base-100, #ffffff) !important;
+  color: var(--color-base-content, #1f1f1f) !important;
+}
+
+.context-view.monaco-menu-container,
+.monaco-menu-container {
+  border: 1px solid var(--color-base-300, #dddddd) !important;
+  box-shadow: 0 10px 30px color-mix(in oklch, black 18%, transparent) !important;
+}
