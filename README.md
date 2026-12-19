@@ -9,17 +9,22 @@
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![Monaco](https://img.shields.io/badge/Monaco-0.58-007ACC?style=flat-square)
 ![daisyUI](https://img.shields.io/badge/daisyUI-5-5A67D8?style=flat-square)
-![Sia](https://img.shields.io/badge/Sia-WebView2%20%2F%20WKWebView-5B4636?style=flat-square)
 
-Sia Script 是一个运行在 **Sia** 桌面壳里的中文低代码编辑器：
+Sia Script 是一款完全开源的中文编程工具，我们致力于实现从关键字到符号体系的全面中文化，让编程表达贴合中文母语者的思维直觉。
 
+项目始终以「易理解、易识记、低输入量」为核心设计原则，打磨每一处语法命名，力求用更简洁的书写成本，完成更清晰的逻辑表达。
+
+我们以完全开放的心态面向社区：欢迎所有同好参与优化、贡献代码，也支持基于本项目衍生创作更优秀的方案。愿与诸君一道，探索中文编程的更多可能。
+
+当前：
 - 用拖拽方式拼装 daisyUI 组件；
 - 用中文脚本编写交互逻辑；
 - 在编辑器内预览运行；
 - 直接导出为可独立打开的 HTML + CSS + JavaScript；
-- 通过 Sia 注入的 `window.SiaAPI` 使用文件、对话框和系统信息能力。
+- 通过 Sia 提供的 `SiaAPI` 使用文件、对话框和系统信息能力。
 
-应用同时兼容 Windows（WebView2）和 macOS（WKWebView），不需要为两端维护两套编辑器代码。
+应用同时兼容 鸿蒙OS、Windows（WebView2）和 macOS（WKWebView），不需要维护多套编辑器代码。
+
 
 ## 功能
 
